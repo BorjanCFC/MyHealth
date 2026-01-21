@@ -1,0 +1,101 @@
+@model MyHealth.Models.ViewModels.AppointmentCreateViewModel
+
+@{
+	ViewData["Title"] = "Create Appointment";
+}
+
+<div class="container py-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<div>
+			<h1 class="display-6 fw-bold mb-1">
+				<i class="fas fa-plus text-primary me-2"></i>Create Appointment
+			</h1>
+		</div>
+
+		<a asp-action="MyAppointmentsPatient" class="btn btn-outline-secondary">
+			<i class="fas fa-arrow-left me-2"></i>Back
+		</a>
+	</div>
+
+	<div class="card border-0 shadow-sm">
+		<div class="card-body p-4">
+			<form asp-action="CreatePatient" method="post">
+				<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+				<input type="hidden" asp-for="PatientId" />
+
+				<div class="row g-3">
+					<div class="col-md-6">
+						<label class="form-label fw-semibold">Department</label>
+						<select asp-for="Department" class="form-select" asp-items="ViewBag.Departments" id="departmentSelect"></select>
+						<span asp-validation-for="Department" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-6">
+						<label class="form-label fw-semibold">Doctor</label>
+						<select asp-for="DoctorId" class="form-select" id="doctorSelect">
+							<option value="">Select department first</option>
+						</select>
+						<span asp-validation-for="DoctorId" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-6">
+						<label class="form-label fw-semibold">Date & Time</label>
+						<input asp-for="AppointmentDate" class="form-control" type="datetime-local"
+							   value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")" />
+						<span asp-validation-for="AppointmentDate" class="text-danger"></span>
+					</div>
+
+					<div class="col-12 mt-2">
+						<button type="submit" class="btn btn-primary btn-lg">
+							<i class="fas fa-check me-2"></i>Create
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	<script>
+		async function loadDoctors() {
+			const dept = document.getElementById('departmentSelect').value;
+			const doctorSelect = document.getElementById('doctorSelect');
+
+			doctorSelect.innerHTML = '';
+
+			if (!dept) {
+				const opt = document.createElement('option');
+				opt.value = '';
+				opt.text = 'Select department first';
+				doctorSelect.appendChild(opt);
+				return;
+			}
+
+			const response = await fetch(`/Appointments/DoctorsByDepartment?department=${encodeURIComponent(dept)}`);
+			const doctors = await response.json();
+
+			if (!doctors || doctors.length === 0) {
+				const opt = document.createElement('option');
+				opt.value = '';
+				opt.text = 'No doctors in this department';
+				doctorSelect.appendChild(opt);
+				return;
+			}
+
+			for (const d of doctors) {
+				const opt = document.createElement('option');
+				opt.value = d.id;
+				opt.text = d.fullName;
+				doctorSelect.appendChild(opt);
+			}
+		}
+
+		document.addEventListener('DOMContentLoaded', function () {
+			document.getElementById('departmentSelect').addEventListener('change', loadDoctors);
+			loadDoctors();
+		});
+	</script>
+}

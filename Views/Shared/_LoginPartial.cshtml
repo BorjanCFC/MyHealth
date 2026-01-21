@@ -1,0 +1,128 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MyHealth.Data
+@using MyHealth.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject ApplicationDbContext Db
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var displayName = "Admin";
+    var userEmail = UserManager.GetUserName(User);
+
+    if (!User.IsInRole("Admin"))
+    {
+        var doctor = Db.Doctors.FirstOrDefault(d => d.Email == userEmail);
+        if (doctor != null)
+        {
+            displayName = $"{doctor.FirstName} {doctor.LastName}";
+        }
+        else
+        {
+            var patient = Db.Patients.FirstOrDefault(p => p.Email == userEmail);
+            if (patient != null)
+            {
+                displayName = $"{patient.FirstName} {patient.LastName}";
+            }
+            else
+            {
+                displayName = userEmail?.Split('@')[0] ?? "User";
+            }
+        }
+    }
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+        <!-- User Greeting (avatar + text in one line) -->
+        <div class="user-greeting d-flex align-items-center">
+            <!-- Avatar -->
+            <div class="user-avatar me-2">
+                <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center rounded-circle shadow-sm">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            </div>
+
+            <!-- Greeting text -->
+            <div class="user-info d-none d-md-block">
+                <div class="d-flex flex-column">
+                    <small class="text-muted lh-1">Welcome back</small>
+                    <strong class="fw-semibold text-dark">@displayName</strong>
+                </div>
+            </div>
+
+            <!-- Mobile-only greeting (simplified) -->
+            <div class="d-md-none ms-1">
+                <small class="text-muted">Welcome,</small>
+                <strong class="fw-semibold">@displayName</strong>
+            </div>
+        </div>
+
+        <!-- Logout Button -->
+        <form asp-area="Identity" asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Home")"
+              class="m-0">
+            <button type="submit" class="btn btn-outline-secondary btn-sm px-3 py-1 logout-btn">
+                <i class="fas fa-sign-out-alt me-1"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+    </div>
+
+    @section Styles {
+        <style>
+            .user-greeting {
+                padding: 0.35rem 0.75rem;
+                border-radius: 10px;
+                transition: background-color 0.2s ease;
+            }
+
+                .user-greeting:hover {
+                    background-color: rgba(37, 99, 235, 0.08);
+                }
+
+            .avatar-circle {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+                line-height: 38px;
+                border: 2px solid rgba(255,255,255,0.9);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+
+            .user-info small {
+                font-size: 0.78rem;
+                letter-spacing: 0.3px;
+            }
+
+            .user-info strong {
+                font-size: 0.95rem;
+                line-height: 1.1;
+            }
+
+            .logout-btn {
+                font-size: 0.9rem;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+            }
+
+                .logout-btn:hover {
+                    background-color: #f8f9fa;
+                    border-color: #adb5bd;
+                }
+
+            @@media (max-width: 991px) {
+                .user-greeting
+
+            {
+                padding: 0.3rem 0.6rem;
+            }
+
+            .avatar-circle {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+
+            }
+        </style>
+    }
+}

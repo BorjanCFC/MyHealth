@@ -1,0 +1,370 @@
+﻿@model MyHealth.Models.Patient
+
+@{
+    ViewData["Title"] = "Patient Details";
+
+    var isMyProfile = User.IsInRole("Patient")
+        && int.TryParse(ViewContext.RouteData.Values["id"]?.ToString(), out var routeId)
+        && routeId == Model.Id;
+}
+
+<div class="patient-details-container">
+    <div class="container">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-6 fw-bold mb-2">
+                    <i class="fas fa-user-injured text-primary me-3"></i>Patient Profile
+                </h1>
+            </div>
+            @if (User.IsInRole("Admin")){
+                <a asp-action="MyPatients" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to List
+            </a>
+            }
+            
+        </div>
+
+        <!-- Patient Profile Card -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg overflow-hidden">
+                    <!-- Profile Header -->
+                    <div class="card-header bg-gradient-primary text-white py-5">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <div class="patient-avatar-large mx-auto">
+                                    <div class="avatar-circle bg-white text-primary overflow-hidden">
+                                        @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                                        {
+                                            <img src="@Model.ProfileImagePath" alt="Profile image" class="w-100 h-100" style="object-fit: cover;" />
+                                        }
+                                        else if (Model.Gender == "Male")
+                                        {
+                                            <i class="fas fa-male fa-3x"></i>
+                                        }
+                                        else if (Model.Gender == "Female")
+                                        {
+                                            <i class="fas fa-female fa-3x"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-user fa-3x"></i>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <h1 class="display-6 fw-bold">@Model.FirstName @Model.LastName</h1>
+                                <div class="d-flex flex-wrap gap-3 mt-3">
+                                    @if (!string.IsNullOrEmpty(Model.BloodType))
+                                    {
+                                        <span class="badge bg-white blood-type-badge" data-type="@Model.BloodType">
+                                            <i class="fas fa-tint me-2"></i>@Model.BloodType
+                                        </span>
+                                    }
+                                    @if (!string.IsNullOrEmpty(Model.Allergies))
+                                    {
+                                        <span class="badge bg-white allergy-badge">
+                                            <i class="fas fa-allergies me-2"></i>Has Allergies
+                                        </span>
+                                    }
+                                    <span class="badge bg-white text-info">
+                                        <i class="fas fa-id-card me-2"></i>@Model.PersonalIdNumber
+                                    </span>
+                                </div>
+
+                                @if (isMyProfile)
+                                {
+                                    <div class="mt-4">
+                                        @if (TempData["ProfileUploadSuccess"] is string successMessage)
+                                        {
+                                            <div class="alert alert-success py-2 mb-3">@successMessage</div>
+                                        }
+                                        @if (TempData["ProfileUploadError"] is string errorMessage)
+                                        {
+                                            <div class="alert alert-danger py-2 mb-3">@errorMessage</div>
+                                        }
+
+                                        <form asp-action="UploadProfilePicture" method="post" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+                                            @Html.AntiForgeryToken()
+                                            <input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" style="max-width: 320px;" />
+                                            <button type="submit" class="btn btn-light">
+                                                <i class="fas fa-upload me-2"></i>Upload picture
+                                            </button>
+
+                                            <a asp-action="EditMyProfile" class="btn btn-outline-light">
+                                                <i class="fas fa-edit me-2"></i>Edit profile
+                                            </a>
+                                        </form>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                        <!-- Details Sections -->
+                        <div class="row g-0">
+                            <!-- Personal Information -->
+                            <div class="col-md-6 border-end">
+                                <div class="p-5">
+                                    <h5 class="mb-4 text-primary fw-semibold">
+                                        <i class="fas fa-user-circle me-2"></i>Personal Information
+                                    </h5>
+                                    <dl class="row">
+                                        <dt class="col-sm-4 fw-semibold text-muted">Full Name</dt>
+                                        <dd class="col-sm-8 fw-semibold">@Model.FirstName @Model.LastName</dd>
+
+                                        <dt class="col-sm-4 fw-semibold text-muted">Date of Birth</dt>
+                                        <dd class="col-sm-8">
+                                            @if (Model.DateOfBirth is DateOnly dob)
+                                            {
+                                                @string.Format(System.Globalization.CultureInfo.GetCultureInfo("en-US"), "{0:MMMM dd, yyyy}", Model.DateOfBirth)
+                                                <span class="text-muted ms-2">
+                                                    @{
+                                                        var today = DateOnly.FromDateTime(DateTime.Today);
+                                                        var age = today.Year - dob.Year;
+                                                        if (dob > today.AddYears(-age))
+                                                        {
+                                                            age--;
+                                                        }
+                                                    }
+                                                    (@age years old)
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Not specified</span>
+                                            }
+                                        </dd>
+
+                                        <dt class="col-sm-4 fw-semibold text-muted">Gender</dt>
+                                        <dd class="col-sm-8">@Model.Gender</dd>
+
+                                        <dt class="col-sm-4 fw-semibold text-muted">Patient ID</dt>
+                                        <dd class="col-sm-8">
+                                            <span class="badge bg-primary bg-opacity-10 text-primary">
+                                                @Model.PersonalIdNumber
+                                            </span>
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            <!-- Medical Information -->
+                            <div class="col-md-6">
+                                <div class="p-5">
+                                    <h5 class="mb-4 text-primary fw-semibold">
+                                        <i class="fas fa-heartbeat me-2"></i>Medical Information
+                                    </h5>
+                                    <dl class="row">
+                                        <dt class="col-sm-4 fw-semibold text-muted">Blood Type</dt>
+                                        <dd class="col-sm-8">
+                                            @if (!string.IsNullOrEmpty(Model.BloodType))
+                                            {
+                                                <span class="blood-type-badge-lg" data-type="@Model.BloodType">
+                                                    @Model.BloodType
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Not specified</span>
+                                            }
+                                        </dd>
+
+                                        <dt class="col-sm-4 fw-semibold text-muted">Allergies</dt>
+                                        <dd class="col-sm-8">
+                                            @if (!string.IsNullOrEmpty(Model.Allergies))
+                                            {
+                                                <div class="alert alert-warning border-start border-5 border-warning py-2">
+                                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                                    @Model.Allergies
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-success">
+                                                    <i class="fas fa-check-circle me-1"></i>No known allergies
+                                                </span>
+                                            }
+                                        </dd>
+                                    </dl>
+
+                                    <!-- Contact Info -->
+                                    <h5 class="mb-4 mt-5 text-primary fw-semibold">
+                                        <i class="fas fa-address-book me-2"></i>Contact Information
+                                    </h5>
+                                    <dl class="row">
+                                        <dt class="col-sm-4 fw-semibold text-muted">Email</dt>
+                                        <dd class="col-sm-8">
+                                            <a href="mailto:@Model.Email" class="text-decoration-none">
+                                                <i class="fas fa-envelope me-2 text-primary"></i>@Model.Email
+                                            </a>
+                                        </dd>
+
+                                        <dt class="col-sm-4 fw-semibold text-muted">Phone</dt>
+                                        <dd class="col-sm-8">
+                                            <i class="fas fa-phone me-2 text-primary"></i>@Model.PhoneNumber
+                                        </dd>
+
+                                        <dt class="col-sm-4 fw-semibold text-muted">Address</dt>
+                                        <dd class="col-sm-8">
+                                            <i class="fas fa-map-marker-alt me-2 text-primary"></i>@Model.Address
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                        <!-- Action Buttons -->
+                        <div class="card-footer bg-white py-4 border-top">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar-plus me-1"></i>
+                                        Record created: @DateTime.Now.ToString("MMM dd, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))
+                                    </small>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                                        <i class="fas fa-edit me-2"></i>Edit Profile
+                                    </a>
+                                    <a asp-action="Index" class="btn btn-outline-secondary">
+                                        <i class="fas fa-list me-2"></i>Back to List
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .patient-details-container {
+            padding: 20px 0;
+        }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .patient-avatar-large .avatar-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        /* Blood Type Badges */
+        .blood-type-badge, .blood-type-badge-lg {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .blood-type-badge-lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+        }
+
+            /* Blood type colors */
+            .blood-type-badge[data-type*="A"],
+            .blood-type-badge-lg[data-type*="A"] {
+                background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.2));
+                color: var(--primary-color);
+            }
+
+            .blood-type-badge[data-type*="B"],
+            .blood-type-badge-lg[data-type*="B"] {
+                background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.2));
+                color: var(--success-color);
+            }
+
+            .blood-type-badge[data-type*="AB"],
+            .blood-type-badge-lg[data-type*="AB"] {
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.2));
+                color: var(--indigo-color);
+            }
+
+            .blood-type-badge[data-type*="O"],
+            .blood-type-badge-lg[data-type*="O"] {
+                background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.2));
+                color: var(--danger-color);
+            }
+
+        /* Allergy Badge */
+        .allergy-badge {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.2));
+            color: var(--warning-color);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 10px;
+        }
+
+        /* Details Layout */
+        dl.row dt {
+            padding: 0.5rem 0;
+        }
+
+        dl.row dd {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+            dl.row dd:last-child {
+                border-bottom: none;
+            }
+
+        .border-end {
+            border-right: 1px solid var(--gray-200);
+        }
+
+        @@media (max-width: 768px) {
+            .patient-details-container {
+                padding: 15px;
+            }
+
+            .patient-avatar-large .avatar-circle {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+
+            .border-end {
+                border-right: none;
+                border-bottom: 1px solid var(--gray-200);
+            }
+
+            .p-5 {
+                padding: 2rem !important;
+            }
+
+            .card-footer .d-flex {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+                .card-footer .d-flex .btn {
+                    width: 100%;
+                    text-align: center;
+                }
+        }
+    </style>
+}

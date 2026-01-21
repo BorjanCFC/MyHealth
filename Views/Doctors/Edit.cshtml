@@ -1,0 +1,221 @@
+﻿@model MyHealth.Models.Doctor
+
+@{
+    ViewData["Title"] = "Edit Doctor";
+}
+
+<div class="doctor-form-container">
+    <div class="container">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-6 fw-bold mb-2">
+                    <i class="fas fa-user-edit text-primary me-3"></i>Edit Doctor
+                </h1>
+                <p class="text-muted mb-0">Update doctor information</p>
+            </div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to List
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-header bg-white py-4 border-bottom">
+                        <div class="d-flex align-items-center">
+                            <div class="doctor-avatar me-3">
+                                <div class="avatar-circle bg-primary bg-opacity-10 text-primary">
+                                    @if (Model.Gender == "Male")
+                                    {
+                                        <i class="fas fa-male"></i>
+                                    }
+                                    else if (Model.Gender == "Female")
+                                    {
+                                        <i class="fas fa-female"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-user-md"></i>
+                                    }
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Dr. @Model.FirstName @Model.LastName</h5>
+                                <small class="text-muted">Editing: @Model.Specialization</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-5">
+                        <form asp-action="Edit">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                            <input type="hidden" asp-for="Id" />
+
+                            <!-- Same form structure as Create view, just change button text -->
+                            <div class="row g-4">
+                                <!-- Personal Information -->
+                                <div class="col-md-6">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-user-circle me-2"></i>Personal Details
+                                    </h6>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="FirstName" class="form-label fw-semibold">
+                                            <i class="fas fa-user me-2 text-primary"></i>First Name
+                                        </label>
+                                        <input asp-for="FirstName" class="form-control" />
+                                        <span asp-validation-for="FirstName" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="LastName" class="form-label fw-semibold">
+                                            <i class="fas fa-user me-2 text-primary"></i>Last Name
+                                        </label>
+                                        <input asp-for="LastName" class="form-control" />
+                                        <span asp-validation-for="LastName" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="DateOfBirth" class="form-label fw-semibold">
+                                            <i class="fas fa-calendar-alt me-2 text-primary"></i>Date of Birth
+                                        </label>
+                                        <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                        <span asp-validation-for="DateOfBirth" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="Gender" class="form-label fw-semibold">
+                                            <i class="fas fa-venus-mars me-2 text-primary"></i>Gender
+                                        </label>
+                                        <select asp-for="Gender" class="form-select">
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <span asp-validation-for="Gender" class="text-danger small mt-1"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Professional Information -->
+                                <div class="col-md-6">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-briefcase me-2"></i>Professional Details
+                                    </h6>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="Specialization" class="form-label fw-semibold">
+                                            <i class="fas fa-stethoscope me-2 text-primary"></i>Specialization
+                                        </label>
+                                        <input asp-for="Specialization" class="form-control" />
+                                        <span asp-validation-for="Specialization" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="YearsOfExperience" class="form-label fw-semibold">
+                                            <i class="fas fa-award me-2 text-primary"></i>Years of Experience
+                                        </label>
+                                        <input asp-for="YearsOfExperience" type="number" min="0" max="50" class="form-control" />
+                                        <span asp-validation-for="YearsOfExperience" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="DepartmentInfo" class="form-label fw-semibold">
+                                            <i class="fas fa-hospital me-2 text-primary"></i>Department
+                                        </label>
+                                        <input asp-for="DepartmentInfo" class="form-control" />
+                                        <span asp-validation-for="DepartmentInfo" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="LicenseNumber" class="form-label fw-semibold">
+                                            <i class="fas fa-id-card me-2 text-primary"></i>License Number
+                                        </label>
+                                        <input asp-for="LicenseNumber" class="form-control" />
+                                        <span asp-validation-for="LicenseNumber" class="text-danger small mt-1"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Contact Information -->
+                                <div class="col-12">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-address-book me-2"></i>Contact Information
+                                    </h6>
+
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="Email" class="form-label fw-semibold">
+                                                    <i class="fas fa-envelope me-2 text-primary"></i>Email Address
+                                                </label>
+                                                <input asp-for="Email" type="email" class="form-control" />
+                                                <span asp-validation-for="Email" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="PhoneNumber" class="form-label fw-semibold">
+                                                    <i class="fas fa-phone me-2 text-primary"></i>Phone Number
+                                                </label>
+                                                <input asp-for="PhoneNumber" class="form-control" />
+                                                <span asp-validation-for="PhoneNumber" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Section -->
+                                <div class="col-12">
+                                    <hr class="my-4">
+                                    <div class="d-flex justify-content-between">
+                                        <a asp-action="Index" class="btn btn-outline-secondary">
+                                            <i class="fas fa-times me-2"></i>Cancel
+                                        </a>
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-save me-2"></i>Save Changes
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* Same styles as Create view, just add success button */
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), var(--teal-color));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+            }
+
+        .doctor-avatar .avatar-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

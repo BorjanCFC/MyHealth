@@ -1,0 +1,365 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="auth-card card border-0 shadow-lg overflow-hidden slide-in">
+                    <div class="row g-0">
+                        <!-- Left Side - Registration Form -->
+                        <div class="col-md-8 p-5">
+                            <div class="text-center mb-4">
+                                <div class="auth-icon mb-3">
+                                    <i class="fas fa-user-plus fa-3x gradient-text"></i>
+                                </div>
+                                <h1 class="display-6 fw-bold mb-2">Create Account</h1>
+                                <p class="text-muted">Join MyHealth in just a few steps</p>
+                            </div>
+
+                            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                                <!-- Email Field -->
+                                <div class="mb-4">
+                                    <label asp-for="Input.Email" class="form-label fw-semibold">
+                                        <i class="fas fa-envelope me-2 text-primary"></i>Email Address
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-at text-muted"></i>
+                                        </span>
+                                        <input asp-for="Input.Email" class="form-control border-start-0 ps-0"
+                                               autocomplete="username" aria-required="true"
+                                               placeholder="Enter your email" />
+                                    </div>
+                                    <span asp-validation-for="Input.Email" class="text-danger small mt-1"></span>
+                                </div>
+
+                                <!-- Patient Details -->
+                                <div class="mb-4">
+                                    <h6 class="fw-semibold mb-3" style="color: var(--primary-color);">
+                                        <i class="fas fa-user-injured me-2"></i>
+                                        Patient Information
+                                    </h6>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.FirstName" class="form-label fw-semibold">
+                                                <i class="fas fa-user me-2 text-primary"></i>First Name
+                                            </label>
+                                            <input asp-for="Input.FirstName" class="form-control" placeholder="Enter your first name" />
+                                            <span asp-validation-for="Input.FirstName" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.LastName" class="form-label fw-semibold">
+                                                <i class="fas fa-user me-2 text-primary"></i>Last Name
+                                            </label>
+                                            <input asp-for="Input.LastName" class="form-control" placeholder="Enter your last name" />
+                                            <span asp-validation-for="Input.LastName" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.DateOfBirth" class="form-label fw-semibold">
+                                                <i class="fas fa-birthday-cake me-2 text-primary"></i>Date of Birth
+                                            </label>
+                                            <input asp-for="Input.DateOfBirth" type="date" class="form-control" />
+                                            <span asp-validation-for="Input.DateOfBirth" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.Gender" class="form-label fw-semibold">
+                                                <i class="fas fa-venus-mars me-2 text-primary"></i>Gender
+                                            </label>
+                                            <select asp-for="Input.Gender" class="form-select">
+                                                <option value="">Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <span asp-validation-for="Input.Gender" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.PhoneNumber" class="form-label fw-semibold">
+                                                <i class="fas fa-phone me-2 text-primary"></i>Phone Number
+                                            </label>
+                                            <input asp-for="Input.PhoneNumber" class="form-control" placeholder="+1 (555) 123-4567" />
+                                            <span asp-validation-for="Input.PhoneNumber" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.PersonalIdNumber" class="form-label fw-semibold">
+                                                <i class="fas fa-id-card me-2 text-primary"></i>Personal ID Number
+                                            </label>
+                                            <input asp-for="Input.PersonalIdNumber" class="form-control" placeholder="e.g. PID-2026-001" />
+                                            <span asp-validation-for="Input.PersonalIdNumber" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label asp-for="Input.Address" class="form-label fw-semibold">
+                                                <i class="fas fa-map-marker-alt me-2 text-primary"></i>Address
+                                            </label>
+                                            <input asp-for="Input.Address" class="form-control" placeholder="Enter your address" />
+                                            <span asp-validation-for="Input.Address" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.BloodType" class="form-label fw-semibold">
+                                                <i class="fas fa-tint me-2 text-primary"></i>Blood Type
+                                            </label>
+                                            <select asp-for="Input.BloodType" class="form-select">
+                                                <option value="">Select Blood Type</option>
+                                                <option value="A+">A+</option>
+                                                <option value="A-">A-</option>
+                                                <option value="B+">B+</option>
+                                                <option value="B-">B-</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="AB-">AB-</option>
+                                                <option value="O+">O+</option>
+                                                <option value="O-">O-</option>
+                                            </select>
+                                            <span asp-validation-for="Input.BloodType" class="text-danger small mt-1"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Input.Allergies" class="form-label fw-semibold">
+                                                <i class="fas fa-allergies me-2 text-primary"></i>Allergies
+                                            </label>
+                                            <input asp-for="Input.Allergies" class="form-control" placeholder="e.g. Penicillin, Peanuts" />
+                                            <span asp-validation-for="Input.Allergies" class="text-danger small mt-1"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Password Field -->
+                                <div class="mb-4">
+                                    <label asp-for="Input.Password" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2 text-primary"></i>Password
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-key text-muted"></i>
+                                        </span>
+                                        <input asp-for="Input.Password" type="password" class="form-control border-start-0 ps-0"
+                                               autocomplete="new-password" aria-required="true"
+                                               placeholder="Create a password" />
+                                        <button class="btn btn-outline-secondary border-start-0" type="button" id="togglePassword1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="Input.Password" class="text-danger small mt-1"></span>
+                                </div>
+
+                                <!-- Confirm Password Field -->
+                                <div class="mb-4">
+                                    <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2 text-primary"></i>Confirm Password
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fas fa-key text-muted"></i>
+                                        </span>
+                                        <input asp-for="Input.ConfirmPassword" type="password" class="form-control border-start-0 ps-0"
+                                               autocomplete="new-password" aria-required="true"
+                                               placeholder="Re-enter your password" />
+                                        <button class="btn btn-outline-secondary border-start-0" type="button" id="togglePassword2">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small mt-1"></span>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="mb-4">
+                                    <button id="registerSubmit" type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                                        <i class="fas fa-user-plus me-2"></i>Create Account
+                                    </button>
+                                </div>
+
+                                <!-- Login Link -->
+                                <div class="text-center mt-4">
+                                    <p class="mb-0 text-muted">
+                                        Already have an account?
+                                        <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl"
+                                           class="text-decoration-none fw-semibold">
+                                            <i class="fas fa-sign-in-alt me-1"></i>Sign In
+                                        </a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Side - Simple Info -->
+                        <div class="col-md-4 bg-gradient-primary text-white p-4 d-flex flex-column justify-content-center">
+                            <div class="text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-shield-alt fa-3x text-white opacity-75"></i>
+                                </div>
+                                <h5 class="fw-bold mb-3">Why Join MyHealth?</h5>
+                                <ul class="list-unstyled text-start small">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle me-2"></i>Secure health records
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle me-2"></i>Easy appointment booking
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle me-2"></i>Doctor consultations
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-check-circle me-2"></i>24/7 access
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .auth-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-group-text {
+            border-radius: 10px 0 0 10px;
+            background: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            border-color: var(--gray-300);
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+                transform: translateY(-1px);
+            }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .text-decoration-none {
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none !important;
+        }
+
+            .text-decoration-none:hover {
+                color: var(--primary-dark);
+                background: rgba(37, 99, 235, 0.05);
+            }
+
+        /* Password Toggle */
+        #togglePassword1,
+        #togglePassword2 {
+            border-radius: 0 10px 10px 0;
+            border-color: var(--gray-300);
+            background: var(--gray-100);
+            color: var(--gray-700);
+            transition: all 0.3s ease;
+        }
+
+            #togglePassword1:hover,
+            #togglePassword2:hover {
+                background: var(--gray-200);
+                color: var(--primary-color);
+            }
+
+        /* Benefits List */
+        .list-unstyled li {
+            padding: 0.25rem 0;
+        }
+
+            .list-unstyled li i {
+                font-size: 0.8rem;
+            }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .auth-container {
+                padding: 20px 0;
+            }
+
+            .auth-card {
+                margin: 0 15px;
+            }
+
+            .bg-gradient-primary {
+                border-radius: 0 0 24px 24px;
+                padding: 2rem !important;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password visibility toggle for first password field
+            const togglePassword1 = document.getElementById('togglePassword1');
+            const passwordInput1 = document.getElementById('Input_Password');
+
+            if (togglePassword1 && passwordInput1) {
+                togglePassword1.addEventListener('click', function() {
+                    const type = passwordInput1.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput1.setAttribute('type', type);
+
+                    const icon = this.querySelector('i');
+                    if (type === 'password') {
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    } else {
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    }
+                });
+            }
+
+            // Password visibility toggle for confirm password field
+            const togglePassword2 = document.getElementById('togglePassword2');
+            const passwordInput2 = document.getElementById('Input_ConfirmPassword');
+
+            if (togglePassword2 && passwordInput2) {
+                togglePassword2.addEventListener('click', function() {
+                    const type = passwordInput2.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput2.setAttribute('type', type);
+
+                    const icon = this.querySelector('i');
+                    if (type === 'password') {
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    } else {
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    }
+                });
+            }
+        });
+    </script>
+}

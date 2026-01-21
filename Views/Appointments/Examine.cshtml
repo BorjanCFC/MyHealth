@@ -1,0 +1,71 @@
+@model MyHealth.Models.ViewModels.AppointmentExaminationViewModel
+
+@{
+	ViewData["Title"] = "Examination";
+}
+
+<div class="container py-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<div>
+			<h1 class="display-6 fw-bold mb-1">
+				<i class="fas fa-stethoscope text-primary me-2"></i>Doctor Examination
+			</h1>
+		</div>
+
+		<a asp-action="MyAppointments" class="btn btn-outline-secondary">
+			<i class="fas fa-arrow-left me-2"></i>Back
+		</a>
+	</div>
+
+	<div class="card border-0 shadow-sm mb-4">
+		<div class="card-header bg-white border-bottom">
+			<h5 class="mb-0"><i class="fas fa-user-injured me-2 text-primary"></i>Patient</h5>
+		</div>
+		<div class="card-body">
+			<div class="row g-3">
+				<div class="col-md-6"><strong>Name:</strong> @Model.PatientFullName</div>
+				<div class="col-md-6"><strong>Email:</strong> @Model.PatientEmail</div>
+				<div class="col-md-6"><strong>Phone:</strong> @Model.PatientPhoneNumber</div>
+				<div class="col-md-6"><strong>Blood Type:</strong> @Model.PatientBloodType</div>
+				<div class="col-md-12"><strong>Address:</strong> @Model.PatientAddress</div>
+				<div class="col-md-12"><strong>Allergies:</strong> @(string.IsNullOrWhiteSpace(Model.PatientAllergies) ? "None" : Model.PatientAllergies)</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card border-0 shadow-sm">
+		<div class="card-header bg-white border-bottom">
+			<h5 class="mb-0"><i class="fas fa-notes-medical me-2 text-primary"></i>Diagnosis</h5>
+		</div>
+		<div class="card-body p-4">
+			<form asp-action="Examine" method="post">
+				@Html.AntiForgeryToken()
+				<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+				<input type="hidden" asp-for="AppointmentId" />
+				<input type="hidden" asp-for="PatientFullName" />
+				<input type="hidden" asp-for="PatientEmail" />
+				<input type="hidden" asp-for="PatientPhoneNumber" />
+				<input type="hidden" asp-for="PatientBloodType" />
+				<input type="hidden" asp-for="PatientAllergies" />
+				<input type="hidden" asp-for="PatientAddress" />
+				<input type="hidden" asp-for="AppointmentDate" />
+				<input type="hidden" asp-for="AppointmentStatus" />
+
+				<div class="mb-3">
+					<label asp-for="Description" class="form-label fw-semibold">Description</label>
+					<textarea asp-for="Description" class="form-control" rows="6" placeholder="Write diagnosis notes..."></textarea>
+					<span asp-validation-for="Description" class="text-danger"></span>
+				</div>
+
+				<button type="submit" class="btn btn-success btn-lg">
+					<i class="fas fa-save me-2"></i>Save & Finish
+				</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

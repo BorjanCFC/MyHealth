@@ -1,0 +1,239 @@
+@model MyHealth.Models.Patient
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="patient-form-container">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-6 fw-bold mb-2">
+                    <i class="fas fa-user-edit text-primary me-3"></i>My Profile
+                </h1>
+            </div>
+            <a asp-action="MyProfile" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-header bg-white py-4 border-bottom">
+                        <div class="d-flex align-items-center">
+                            <div class="patient-avatar me-3">
+                                <div class="avatar-circle bg-primary bg-opacity-10 text-primary overflow-hidden">
+                                    @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                                    {
+                                        <img src="@Model.ProfileImagePath" alt="Profile image" class="w-100 h-100" style="object-fit: cover;" />
+                                    }
+                                    else if (Model.Gender == "Male")
+                                    {
+                                        <i class="fas fa-male"></i>
+                                    }
+                                    else if (Model.Gender == "Female")
+                                    {
+                                        <i class="fas fa-female"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-user"></i>
+                                    }
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">@Model.FirstName @Model.LastName</h5>
+                                <small class="text-muted">Patient ID: @Model.PersonalIdNumber</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-5">
+                        <form asp-action="EditMyProfile" method="post">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-user-circle me-2"></i>Name & Account (read-only)
+                                    </h6>
+
+                                    <div class="form-group mb-4">
+                                        <label class="form-label fw-semibold">
+                                            <i class="fas fa-user me-2 text-primary"></i>First Name
+                                        </label>
+                                        <input class="form-control" value="@Model.FirstName" readonly />
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label class="form-label fw-semibold">
+                                            <i class="fas fa-user me-2 text-primary"></i>Last Name
+                                        </label>
+                                        <input class="form-control" value="@Model.LastName" readonly />
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label class="form-label fw-semibold">
+                                            <i class="fas fa-envelope me-2 text-primary"></i>Email
+                                        </label>
+                                        <input class="form-control" value="@Model.Email" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-user-circle me-2"></i>Personal Details
+                                    </h6>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="DateOfBirth" class="form-label fw-semibold">
+                                            <i class="fas fa-birthday-cake me-2 text-primary"></i>Date of Birth
+                                        </label>
+                                        <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                        <span asp-validation-for="DateOfBirth" class="text-danger small mt-1"></span>
+                                    </div>
+
+                                    <div class="form-group mb-4">
+                                        <label asp-for="Gender" class="form-label fw-semibold">
+                                            <i class="fas fa-venus-mars me-2 text-primary"></i>Gender
+                                        </label>
+                                        <select asp-for="Gender" class="form-select">
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <span asp-validation-for="Gender" class="text-danger small mt-1"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-heartbeat me-2"></i>Medical Information
+                                    </h6>
+
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="BloodType" class="form-label fw-semibold">
+                                                    <i class="fas fa-tint me-2 text-primary"></i>Blood Type
+                                                </label>
+                                                <select asp-for="BloodType" class="form-select">
+                                                    <option value="">Select Blood Type</option>
+                                                    <option value="A+">A+</option>
+                                                    <option value="A-">A-</option>
+                                                    <option value="B+">B+</option>
+                                                    <option value="B-">B-</option>
+                                                    <option value="AB+">AB+</option>
+                                                    <option value="AB-">AB-</option>
+                                                    <option value="O+">O+</option>
+                                                    <option value="O-">O-</option>
+                                                </select>
+                                                <span asp-validation-for="BloodType" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="Allergies" class="form-label fw-semibold">
+                                                    <i class="fas fa-allergies me-2 text-primary"></i>Allergies
+                                                </label>
+                                                <input asp-for="Allergies" class="form-control" />
+                                                <span asp-validation-for="Allergies" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="PersonalIdNumber" class="form-label fw-semibold">
+                                                    <i class="fas fa-id-card me-2 text-primary"></i>Personal ID Number
+                                                </label>
+                                                <input asp-for="PersonalIdNumber" class="form-control" />
+                                                <span asp-validation-for="PersonalIdNumber" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <h6 class="mb-3 text-primary fw-semibold">
+                                        <i class="fas fa-address-book me-2"></i>Contact Information
+                                    </h6>
+
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="PhoneNumber" class="form-label fw-semibold">
+                                                    <i class="fas fa-phone me-2 text-primary"></i>Phone Number
+                                                </label>
+                                                <input asp-for="PhoneNumber" class="form-control" />
+                                                <span asp-validation-for="PhoneNumber" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-group mb-4">
+                                                <label asp-for="Address" class="form-label fw-semibold">
+                                                    <i class="fas fa-map-marker-alt me-2 text-primary"></i>Address
+                                                </label>
+                                                <input asp-for="Address" class="form-control" />
+                                                <span asp-validation-for="Address" class="text-danger small mt-1"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <hr class="my-4" />
+                                    <div class="d-flex justify-content-between">
+                                        <a asp-action="MyProfile" class="btn btn-outline-secondary">
+                                            <i class="fas fa-times me-2"></i>Cancel
+                                        </a>
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-save me-2"></i>Save Changes
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .patient-avatar .avatar-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), var(--teal-color));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+            }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

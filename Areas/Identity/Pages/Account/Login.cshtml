@@ -1,0 +1,279 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="auth-container">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <!-- Login Form Card -->
+            <div class="col-lg-10">
+                <div class="auth-card card border-0 shadow-lg overflow-hidden slide-in">
+                    <div class="row g-0">
+                        <!-- Left Side - Login Form -->
+                        <div class="col-md-8 p-5">
+                            <div class="text-center mb-4">
+                                <div class="auth-icon mb-3">
+                                    <i class="fas fa-sign-in-alt fa-3x gradient-text"></i>
+                                </div>
+                                <h1 class="display-6 fw-bold mb-2">Welcome Back</h1>
+                                <p class="text-muted">Sign in to access your health dashboard</p>
+                            </div>
+
+                            <section>
+                                <form id="account" method="post">
+                                    <div class="form-card card border-0 shadow-sm mb-4">
+                                        <div class="card-header bg-transparent border-bottom">
+                                            <h5 class="mb-0"><i class="fas fa-user-circle me-2 text-primary"></i>Account Login</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                                            <!-- Email Field -->
+                                            <div class="mb-4">
+                                                <label asp-for="Input.Email" class="form-label fw-semibold">
+                                                    <i class="fas fa-envelope me-2 text-primary"></i>Email Address
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-end-0">
+                                                        <i class="fas fa-at text-muted"></i>
+                                                    </span>
+                                                    <input asp-for="Input.Email" class="form-control border-start-0 ps-0"
+                                                           autocomplete="username" aria-required="true"
+                                                           placeholder="Enter your email address" />
+                                                </div>
+                                                <span asp-validation-for="Input.Email" class="text-danger small mt-1"></span>
+                                            </div>
+
+                                            <!-- Password Field -->
+                                            <div class="mb-4">
+                                                <label asp-for="Input.Password" class="form-label fw-semibold">
+                                                    <i class="fas fa-lock me-2 text-primary"></i>Password
+                                                </label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-end-0">
+                                                        <i class="fas fa-key text-muted"></i>
+                                                    </span>
+                                                    <input asp-for="Input.Password" type="password" class="form-control border-start-0 ps-0"
+                                                           autocomplete="current-password" aria-required="true"
+                                                           placeholder="Enter your password" />
+                                                    <button class="btn btn-outline-secondary border-start-0" type="button" id="togglePassword">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                                <span asp-validation-for="Input.Password" class="text-danger small mt-1"></span>
+                                            </div>
+
+                                            <!-- Remember Me -->
+                                            <div class="mb-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" asp-for="Input.RememberMe" id="rememberMe">
+                                                    <label class="form-check-label" for="rememberMe">
+                                                        <i class="fas fa-check-circle me-2 text-success"></i>Keep me signed in
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Submit Button -->
+                                            <div class="mb-4">
+                                                <button id="login-submit" type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </section>
+                        </div>
+
+                        <!-- Right Side - Welcome/Info -->
+                        <div class="col-md-4 bg-gradient-primary text-white p-5 d-flex flex-column justify-content-center">
+                            <div class="text-center">
+                                <div class="mb-4">
+                                    <i class="fas fa-heartbeat fa-4x text-white opacity-75"></i>
+                                </div>
+                                <h3 class="fw-bold mb-3">Secure Health Portal</h3>
+                                <p class="mb-4 opacity-90">
+                                    Access your medical records, appointments, and health insights in a secure environment.
+                                </p>
+                                <div class="features-list text-start">
+                                    <div class="feature-item d-flex align-items-center mb-3">
+                                        <i class="fas fa-shield-check fa-lg me-3"></i>
+                                        <span>HIPAA Compliant</span>
+                                    </div>
+                                    <div class="feature-item d-flex align-items-center mb-3">
+                                        <i class="fas fa-lock fa-lg me-3"></i>
+                                        <span>End-to-End Encryption</span>
+                                    </div>
+                                    <div class="feature-item d-flex align-items-center">
+                                        <i class="fas fa-clock fa-lg me-3"></i>
+                                        <span>24/7 Access</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .auth-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .form-card {
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-group-text {
+            border-radius: 10px 0 0 10px;
+            background: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            border-color: var(--gray-300);
+        }
+
+            .form-control:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            }
+
+        .form-check-input {
+            width: 1.2em;
+            height: 1.2em;
+            border-radius: 6px;
+            border: 2px solid var(--gray-300);
+            cursor: pointer;
+        }
+
+            .form-check-input:checked {
+                background-color: var(--primary-color);
+                border-color: var(--primary-color);
+            }
+
+        .form-check-label {
+            cursor: pointer;
+            color: var(--gray-700);
+        }
+
+        .text-decoration-none {
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none !important;
+        }
+
+            .text-decoration-none:hover {
+                color: var(--primary-dark);
+                background: rgba(37, 99, 235, 0.05);
+                /* Removed transform to stop bouncing */
+            }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .features-list .feature-item i {
+            opacity: 0.9;
+        }
+
+        .features-list .feature-item span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* External Login Section */
+        .external-login-section {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--gray-100);
+            border-radius: 16px;
+            border: 2px dashed var(--gray-300);
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .auth-container {
+                padding: 20px 0;
+            }
+
+            .auth-card {
+                margin: 0 15px;
+            }
+
+            .bg-gradient-primary {
+                border-radius: 0 0 24px 24px;
+                padding: 2rem !important;
+            }
+        }
+
+        /* Password Toggle */
+        #togglePassword {
+            border-radius: 0 10px 10px 0;
+            border-color: var(--gray-300);
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+            #togglePassword:hover {
+                background: var(--gray-200);
+                color: var(--primary-color);
+            }
+    </style>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Fixed Password visibility toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('Input_Password');
+
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+
+                    // Toggle eye icon
+                    const icon = this.querySelector('i');
+                    if (type === 'password') {
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    } else {
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    }
+                });
+            }
+
+            // Remove bounce effect from all hover animations
+            document.querySelectorAll('a.text-decoration-none').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'none';
+                });
+            });
+        });
+    </script>
+}
